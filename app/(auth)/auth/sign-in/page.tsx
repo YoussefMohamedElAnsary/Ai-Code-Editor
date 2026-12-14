@@ -1,0 +1,14 @@
+import React from 'react'
+import Image from 'next/image'
+import SignInFormClient from '@/modules/auth/components/sign-in-form-client'
+
+const Page = () => {
+  return (
+    <>
+    <Image alt="Sign-in image" src={"/sign-in.svg"} width={300} height={300} className='m-6 object-cover'/>
+    <SignInFormClient/>
+    </>
+  )
+}
+
+export default Page
