@@ -5,7 +5,7 @@ export const publicRoutes: string[] = [];
 export const protectedRoutes: string[] = [];
 
 /** Routes used for signing in or creating an account. */
-export const authRoutes: string[] = [];
+export const authRoutes: string[] = ["/auth/sign-in"];
 
 /** Authentication API prefix; requests under this path bypass route protection. */
 export const apiAuthPrefix: string = "/api/auth";
