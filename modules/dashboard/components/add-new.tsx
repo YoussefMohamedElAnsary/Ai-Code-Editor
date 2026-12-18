@@ -8,7 +8,7 @@ import Image from "next/image"
 import { useRouter } from "next/navigation";
 import { useState } from "react"
 import { toast } from "sonner";
-// import TemplateSelectingModal from "./template-selecting-modal";
+import TemplateSelectingModel from "./template-selecting-model";
 // import { createPlayground } from "../actions";
 
 const AddNewButton = () => {
@@ -71,11 +71,11 @@ const AddNewButton = () => {
           />
         </div>
       </div>
-      {/* <TemplateSelectingModal
+      <TemplateSelectingModel
       isOpen={isModalOpen}
       onClose={()=>setIsModalOpen(false)}
       onSubmit={handleSubmit}
-      /> */}
+      />
    
     </>
   )
