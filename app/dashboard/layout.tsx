@@ -1,4 +1,4 @@
-import { SidebarProvider } from '@/components/ui/sidebar'
+import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { getAllUserPlayGrounds } from '@/modules/dashboard/actions'
 import { DashboardSidebar } from '@/modules/dashboard/components/dashboard-sidebar'
 import React from 'react'
@@ -28,11 +28,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
     <SidebarProvider>
       {/* @ts-ignore */}
       <DashboardSidebar initialPlaygroundData={formattedPlaygroundData}/>
-      <div className='flex min-h-screen w-full overflow-x-hidden'>
-        <main>
-          {children}
-        </main>
-      </div>
+      <SidebarInset className="min-h-screen overflow-x-hidden">
+        {children}
+      </SidebarInset>
     </SidebarProvider>
   )
 }
