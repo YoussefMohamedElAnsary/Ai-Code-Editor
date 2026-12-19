@@ -21,7 +21,7 @@ export const MarkedToggleButton = forwardRef<HTMLButtonElement, MarkedToggleButt
       setIsMarked(markedForRevision)
     }, [markedForRevision])
 
-    const handleToggle = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    const handleToggle: React.ComponentPropsWithoutRef<typeof Button>["onClick"] = async (event) => {
       // Call the original onClick if provided by the parent (DropdownMenuItem)
       onClick?.(event)
 
