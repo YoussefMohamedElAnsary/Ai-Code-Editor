@@ -9,13 +9,13 @@ import { useRouter } from "next/navigation";
 import { useState } from "react"
 import { toast } from "sonner";
 import TemplateSelectingModel from "./template-selecting-model";
-// import { createPlayground } from "../actions";
+import { createPlayGround } from "../actions/index";
 
 const AddNewButton = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isModelOpen, setIsModelOpen] = useState(false);
  const [selectedTemplate, setSelectedTemplate] = useState<{
     title: string;
-    template: "REACT" | "NEXTJS" | "EXPRESS" | "VUE" | "HONO" | "ANGULAR";
+    template: "REACT" | "NEXTJS" | "EXPRESSJS" | "VUE" | "HONO" | "ANGULAR";
     description?: string;
   } | null>(null)
   const router = useRouter()
@@ -23,24 +23,22 @@ const AddNewButton = () => {
 
   const handleSubmit = async (data:{
       title: string;
-    template: "REACT" | "NEXTJS" | "EXPRESS" | "VUE" | "HONO" | "ANGULAR";
+    template: "REACT" | "NEXTJS" | "EXPRESSJS" | "VUE" | "HONO" | "ANGULAR";
     description?: string;
   })=>{
     setSelectedTemplate(data)
 
-    // const res = await createPlayground(data);
-    toast.success("Playground Created successfully"
-      
-    )
-    setIsModalOpen(false)
-    // router.push(`/playground/${res?.id}`)
+    const res = await createPlayGround(data);
+    toast.success("Playground Created successfully")
+    setIsModelOpen(false)
+    router.push(`/playground/${res?.id}`)
   }
 
 
   return (
     <>
       <div
-        onClick={() => setIsModalOpen(true)}
+        onClick={() => setIsModelOpen(true)}
         className="group px-6 py-6 flex flex-row justify-between items-center border rounded-lg bg-muted cursor-pointer 
         transition-all duration-300 ease-in-out
         hover:bg-background hover:border-[#E93F3F] hover:scale-[1.02]
@@ -72,8 +70,8 @@ const AddNewButton = () => {
         </div>
       </div>
       <TemplateSelectingModel
-      isOpen={isModalOpen}
-      onClose={()=>setIsModalOpen(false)}
+      isOpen={isModelOpen}
+      onClose={()=>setIsModelOpen(false)}
       onSubmit={handleSubmit}
       />
    

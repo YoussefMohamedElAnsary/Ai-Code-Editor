@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 import "./globals.css"
 import { SessionProvider } from "next-auth/react"
 import { ThemeProvider } from "@/components/providers/theme-providers"
+import { Toaster } from "@/components/ui/toast"
 
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -15,7 +16,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             enableSystem
             disableTransitionOnChange
           >
-            {children}
+
+            <div className="flex flex-col min-h-screen">
+              <Toaster/>
+              <div className="flex flex-1">
+                {children}
+              </div>
+            </div>
           </ThemeProvider>
         </body>
       </html>

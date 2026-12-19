@@ -37,7 +37,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -76,10 +76,10 @@ export default function ProjectTable({
   onUpdateProject,
   onDeleteProject,
   onDuplicateProject,
-
+  
 }: ProjectTableProps) {
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [deleteDialogueOpen, setDeleteDialogueOpen] = useState(false);
+  const [editDialogueOpen, setEditDialogueOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [editData, setEditData] = useState<EditProjectData>({
     title: "",
@@ -94,13 +94,13 @@ export default function ProjectTable({
       title: project.title,
       description: project.description || "",
     });
-    setEditDialogOpen(true);
+    setEditDialogueOpen(true);
   };
 
   const handleDeleteClick = async (project: Project) => {
     setSelectedProject(project);
 
-    setDeleteDialogOpen(true);
+    setDeleteDialogueOpen(true);
   };
 
   const handleUpdateProject = async () => {
@@ -110,7 +110,7 @@ export default function ProjectTable({
 
     try {
       await onUpdateProject(selectedProject.id, editData);
-      setEditDialogOpen(false);
+      setEditDialogueOpen(false);
       toast.success("Project updated successfully");
     } catch (error) {
       toast.error("Failed to update project");
@@ -130,7 +130,7 @@ export default function ProjectTable({
     setIsLoading(true);
     try {
       await onDeleteProject(selectedProject.id);
-      setDeleteDialogOpen(false);
+      setDeleteDialogueOpen(false);
       setSelectedProject(null);
       toast.success("Project deleted successfully");
     } catch (error) {
@@ -209,7 +209,7 @@ export default function ProjectTable({
                     <div className="w-8 h-8 rounded-full overflow-hidden">
                       <Image
                         src={project.user.image || "/placeholder.svg"}
-                        alt={project.user.name}
+                        alt={project.user.name || "User"}
                         width={32}
                         height={32}
                         className="object-cover"
@@ -220,15 +220,19 @@ export default function ProjectTable({
                 </TableCell>
                 <TableCell>
                   <DropdownMenu>
-                    <DropdownMenuTrigger>
-                      <Button variant="ghost" size="icon" className="h-8 w-8">
-                        <MoreHorizontal className="h-4 w-4" />
-                        <span className="sr-only">Open menu</span>
-                      </Button>
+                    <DropdownMenuTrigger
+                      className={buttonVariants({
+                        variant: "ghost",
+                        size: "icon",
+                        className: "h-8 w-8",
+                      })}
+                    >
+                      <MoreHorizontal className="h-4 w-4" />
+                      <span className="sr-only">Open menu</span>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-48">
+                    <DropdownMenuContent align="end" className="w-48 bg-[#1a1a1a]/10">
                       <DropdownMenuItem>
-                        <MarkedToggleButton markedForRevision={project.Starmark[0]?.isMarked} id={project.id} />
+                        <MarkedToggleButton markedForRevision={project.starMarks[0]?.isMarked} id={project.id} />
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <Link
@@ -286,7 +290,7 @@ export default function ProjectTable({
       </div>
 
       {/* Edit Project Dialog */}
-      <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
+      <Dialog open={editDialogueOpen} onOpenChange={setEditDialogueOpen}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle>Edit Project</DialogTitle>
@@ -327,7 +331,7 @@ export default function ProjectTable({
             <Button
               type="button"
               variant="outline"
-              onClick={() => setEditDialogOpen(false)}
+              onClick={() => setEditDialogueOpen(false)}
               disabled={isLoading}
             >
               Cancel
@@ -344,7 +348,7 @@ export default function ProjectTable({
       </Dialog>
 
       {/* Delete Confirmation Dialog */}
-      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+      <AlertDialog open={deleteDialogueOpen} onOpenChange={setDeleteDialogueOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Delete Project</AlertDialogTitle>
