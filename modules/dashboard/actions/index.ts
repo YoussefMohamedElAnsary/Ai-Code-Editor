@@ -135,6 +135,7 @@ export const toggleStarMarked = async (playGroundId: string, isChecked: boolean)
             })
         }
         revalidatePath("/dashboard")
+        revalidatePath("/dashboard", "layout")
         return { success: true, isMarked: isChecked }
     } catch (error) {
         console.log(error)

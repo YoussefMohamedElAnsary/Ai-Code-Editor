@@ -61,15 +61,16 @@ enum Template {
 }
 
 model PlayGround {
-  id          String     @id @default(cuid()) @map("_id")
-  title       String
-  template    Template   @default(REACT)
-  description String?
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
-  userId      String
-  starMarks   StarMark[]
-  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id            String         @id @default(cuid()) @map("_id")
+  title         String
+  template      Template       @default(REACT)
+  description   String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  userId        String
+  starMarks     StarMark[]
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  templateFiles TemplateFile[]
 }
 
 model StarMark {
@@ -84,4 +85,14 @@ model StarMark {
   playground PlayGround @relation(fields: [playgroundId], references: [id], onDelete: Cascade)
 
   @@unique([userId, playgroundId])
+}
+
+model TemplateFile {
+  id           String   @id @default(cuid()) @map("_id")
+  playgroundId String @unique
+  content      Json
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  playground PlayGround @relation(fields: [playgroundId], references: [id], onDelete: Cascade)
 }
