@@ -6,6 +6,7 @@ import { StarIcon, StarOffIcon } from "lucide-react"
 import type React from "react"
 import { useState, useEffect, forwardRef } from "react"
 import { toast } from "sonner"
+import { useRouter } from "next/navigation"
 import { toggleStarMarked } from "../actions"
 
 interface MarkedToggleButtonProps extends React.ComponentPropsWithoutRef<typeof Button> {
@@ -16,6 +17,7 @@ interface MarkedToggleButtonProps extends React.ComponentPropsWithoutRef<typeof 
 export const MarkedToggleButton = forwardRef<HTMLButtonElement, MarkedToggleButtonProps>(
   ({ markedForRevision, id, onClick, className, children, ...props }, ref) => {
     const [isMarked, setIsMarked] = useState(markedForRevision)
+    const router = useRouter()
 
     useEffect(() => {
       setIsMarked(markedForRevision)
@@ -39,7 +41,9 @@ export const MarkedToggleButton = forwardRef<HTMLButtonElement, MarkedToggleButt
           toast.success("Removed from Favorites successfully")
         }
 
-
+        if (success) {
+          router.refresh()
+        }
 
       } catch (error) {
         console.error("Failed to toggle mark for revision:", error)
