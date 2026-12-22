@@ -1,11 +1,10 @@
+import { SidebarProvider } from '@/components/ui/sidebar'
 import React from 'react'
 
-const PlayGroundLayout = ({children}:{children:React.ReactNode}) => {
+export default function PlayGroundLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div>
+    <SidebarProvider>
       {children}
-    </div>
+    </SidebarProvider>
   )
 }
-
-export default PlayGroundLayout
