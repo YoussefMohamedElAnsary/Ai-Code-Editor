@@ -9,6 +9,7 @@ export const getPlayGroundById = async (id: string) => {
         const playGround = await db.playGround.findUnique({
             where: { id },
             select: {
+                title:true,
                 templateFiles: {
                     select: {
                         content: true

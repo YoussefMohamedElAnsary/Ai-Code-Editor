@@ -6,7 +6,7 @@ import { toast } from "sonner"
 
 interface PlayGroundData {
     id?: string;
-    name?: string;
+    title?: string;
     templateFiles?: Array<{ content?: unknown }>;
 }
 
