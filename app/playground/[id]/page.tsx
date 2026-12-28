@@ -12,8 +12,10 @@ import { Button } from '@/components/ui/button'
 import { Bot, FileText, Save, Settings, X } from 'lucide-react'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable'
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable'
 import PlayGroundEditor from '@/modules/playground/components/playground-editor'
+import { useWebContainer } from '@/modules/webcontainers/hooks/useWebContainers'
+import WebContainerPreview from '@/modules/webcontainers/components/webcontainer-preview'
 
 const MainPlayGroundPage = () => {
   const { id } = useParams<{ id: string }>()
@@ -30,6 +32,15 @@ const MainPlayGroundPage = () => {
     setOpenFiles,
     setPlayGroundId
   } = useFileExplorer()
+
+  const {
+    writeFileSync,
+    isLoading: containerLoading,
+    error: containerError,
+    instance,
+    serverUrl
+  } //@ts-ignore
+    = useWebContainer({ templateData })
 
   useEffect(() => {
     setPlayGroundId(id)
@@ -179,15 +190,32 @@ const MainPlayGroundPage = () => {
                   </Tabs>
                 </div>
                 <div className='flex-1'>
-                      <ResizablePanelGroup  className='h-full'>
-                        <ResizablePanel defaultSize={isPreviewVisible? 50 : 100}>
-                          <PlayGroundEditor
-                            activeFile={activeFile}
-                            content={activeFile?.content|| ""}
-                            onContentChange={()=>{}}
-                          />
-                        </ResizablePanel>
-                      </ResizablePanelGroup>
+                  <ResizablePanelGroup className='h-full'>
+                    <ResizablePanel defaultSize={isPreviewVisible ? 50 : 100}>
+                      <PlayGroundEditor
+                        activeFile={activeFile}
+                        content={activeFile?.content || ""}
+                        onContentChange={() => { }}
+                      />
+                    </ResizablePanel>
+                    {
+                      isPreviewVisible && (
+                        <>
+                          <ResizableHandle />
+                          <ResizablePanel defaultSize={50}>
+                            <WebContainerPreview
+                              templateData={templateData}
+                              instance={instance}
+                              writeFileSync={writeFileSync}
+                              isLoading={containerLoading}
+                              serverUrl={serverUrl!}
+                              forceResetup={false}
+                            />
+                          </ResizablePanel>
+                        </>
+                      )
+                    }
+                  </ResizablePanelGroup>
                 </div>
               </div>
             )
