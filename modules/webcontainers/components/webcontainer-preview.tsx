@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState, useRef } from "react";
+import dynamic from "next/dynamic";
 
 import { transformToWebContainerFormat } from "../hooks/transformer";
 import { CheckCircle, Loader2, XCircle } from "lucide-react";
@@ -7,7 +8,10 @@ import { Progress } from "@/components/ui/progress";
 
 import { WebContainer } from "@webcontainer/api";
 import { TemplateFolder } from "@/modules/playground/lib/path-to-json";
-import TerminalComponent from "./terminal";
+
+const TerminalComponent = dynamic(() => import("./terminal"), {
+  ssr: false,
+});
 
 interface WebContainerPreviewProps {
   templateData: TemplateFolder;
@@ -192,7 +196,30 @@ const WebContainerPreview = ({
           );
         }
 
-        const startProcess = await instance.spawn("npm", ["run", "start"]);
+        let startScript = "start";
+
+        try {
+          const packageJson = await instance.fs.readFile("package.json", "utf8");
+          const scripts = JSON.parse(packageJson).scripts ?? {};
+
+          if (scripts.dev) {
+            startScript = "dev";
+          } else if (scripts.serve) {
+            startScript = "serve";
+          } else if (scripts.start) {
+            startScript = "start";
+          } else {
+            throw new Error("No start, serve, or dev script found in package.json");
+          }
+        } catch (error) {
+          throw new Error(
+            error instanceof Error
+              ? error.message
+              : "Failed to read package.json scripts"
+          );
+        }
+
+        const startProcess = await instance.spawn("npm", ["run", startScript]);
 
         instance.on("server-ready", (port: number, url: string) => {
           if (terminalRef.current?.writeToTerminal) {
