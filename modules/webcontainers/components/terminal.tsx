@@ -416,7 +416,7 @@ TerminalComponent = forwardRef<TerminalRef, TerminalProps>(({
 
   useEffect(() => {
     if (webContainerInstance && term.current && !isConnected) {
-      connectToWebContainer();
+      queueMicrotask(connectToWebContainer);
     }
   }, [webContainerInstance, connectToWebContainer, isConnected]);
 

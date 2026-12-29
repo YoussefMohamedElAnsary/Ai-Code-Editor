@@ -1,7 +1,6 @@
 import { useCallback, useState,useEffect } from "react";
 import { TemplateFolder } from "../lib/path-to-json";
 import { getPlayGroundById, saveUpdatedCode } from "../actions";
-import { toast } from "sonner"
 
 
 interface PlayGroundData {
@@ -38,7 +37,6 @@ export const usePlayGround = (id: string): PlayGroundReturn => {
                 if (typeof rawContent === "string") {
                     const parsedContent = JSON.parse(rawContent)
                     setTemplateData(parsedContent)
-                    toast.success("PlayGround loaded successfully")
                     return
                 }
                 else {
@@ -60,13 +58,11 @@ export const usePlayGround = (id: string): PlayGroundReturn => {
                             }
                         );
                     }
-                    toast.success("Template loaded successfully");
                 }
 
             } catch (error) {
                 console.error("Error occurred while loading the PlayGround",error)
                 setError("Failed to load PlayGround data")
-                toast.error("Failed to load PlayGround data")
             }
             finally{
                 setIsLoading(false)
@@ -78,10 +74,8 @@ export const usePlayGround = (id: string): PlayGroundReturn => {
     try {
       await saveUpdatedCode(id, data);
       setTemplateData(data);
-      toast.success("Changes saved successfully");
     } catch (error) {
          console.error("Error saving template data:", error);
-      toast.error("Failed to save changes");
       throw error;
     }
   },[id])
