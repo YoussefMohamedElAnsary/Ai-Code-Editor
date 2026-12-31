@@ -18,11 +18,12 @@ import { useWebContainer } from '@/modules/webcontainers/hooks/useWebContainers'
 import WebContainerPreview from '@/modules/webcontainers/components/webcontainer-preview'
 import LoadingStep from '@/modules/playground/components/loader'
 import { findFilePath } from '@/modules/playground/lib'
+import ToggleAI from '@/modules/playground/components/toggle-ai'
 
 const MainPlayGroundPage = () => {
   const { id } = useParams<{ id: string }>()
   const { playGroundData, templateData, isLoading, error, saveTemplateData } = usePlayGround(id)
-  const [isPreviewVisible, setIsPreviewVisible] = useState(false)
+  const [isPreviewVisible, setIsPreviewVisible] = useState(true)
   const {
     activeFileId,
     closeFile,
@@ -382,9 +383,13 @@ const MainPlayGroundPage = () => {
                 Save All(Ctrl+Shift+S)
               </TooltipContent>
             </Tooltip>
-            <Button variant={"default"} size={"icon"}>
-              <Bot className='size-4'></Bot>
-            </Button>
+
+            <ToggleAI
+              isEnabled={true}
+              onToggle={()=>{}}
+              suggestionLoading={false}
+            />
+
             <DropdownMenu>
               <DropdownMenuTrigger>
                 <Button size="sm" variant="outline">
